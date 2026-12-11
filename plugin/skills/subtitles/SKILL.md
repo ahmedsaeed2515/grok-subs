@@ -15,7 +15,9 @@ Use the `grok-subs` command line tool to turn a media file into subtitles.
 ## Steps
 
 1. **Check the tool is installed.** Run `grok-subs --version`. If it is missing, tell the
-   user to install it with `uv tool install grok-subs` (or `pipx install grok-subs`) and stop.
+   user to install it with `uv tool install --prerelease allow grok-subs` (or
+   `pipx install --pip-args=--pre grok-subs`) and stop. The `--prerelease`/`--pre` flag is needed
+   while grok-subs is published as an alpha pre-release.
 2. **Check the key is configured without showing it.** Confirm that the `XAI_API_KEY`
    environment variable is set (test for presence only, for example
    `[ -n "$XAI_API_KEY" ]`). Never print, echo, log or write the key. If it is not set, ask
