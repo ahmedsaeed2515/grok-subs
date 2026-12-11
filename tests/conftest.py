@@ -13,7 +13,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def load_fixture(name: str) -> dict[str, object]:
-    """Load a recorded-style STT response."""
+    """Load a synthetic STT response."""
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
@@ -29,9 +29,9 @@ def _no_real_key(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture
 def arabic() -> Transcript:
-    return Transcript.model_validate(load_fixture("egyptian_arabic.json"))
+    return Transcript.model_validate(load_fixture("synthetic_egyptian_arabic.json"))
 
 
 @pytest.fixture
 def english() -> Transcript:
-    return Transcript.model_validate(load_fixture("diarized_english.json"))
+    return Transcript.model_validate(load_fixture("synthetic_diarized_english.json"))

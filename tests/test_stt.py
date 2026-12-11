@@ -12,7 +12,7 @@ from grok_subs.errors import ApiError, InputError, MissingApiKeyError
 
 from .conftest import load_fixture
 
-OK = load_fixture("egyptian_arabic.json")
+OK = load_fixture("synthetic_egyptian_arabic.json")
 
 
 @pytest.fixture

@@ -18,8 +18,8 @@ uv run pyright
 uv run pytest --cov
 ```
 
-Tests must not use the network: mock HTTP with `respx` and use the recorded-style JSON in
-`tests/fixtures`. Never commit real audio or video, or any API key.
+Tests must not use the network: mock HTTP with `respx` and use the synthetic JSON in
+`tests/fixtures` (shaped after the API docs, not captured from the service). Never commit real audio or video, or any API key.
 
 ## Commit style
 

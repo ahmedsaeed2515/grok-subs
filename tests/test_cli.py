@@ -52,7 +52,7 @@ def test_help_and_version() -> None:
 @respx.mock
 def test_transcribe_happy_path_multiple_formats(media: Path, key: None) -> None:
     respx.post(stt.STT_URL).mock(
-        return_value=httpx.Response(200, json=load_fixture("egyptian_arabic.json"))
+        return_value=httpx.Response(200, json=load_fixture("synthetic_egyptian_arabic.json"))
     )
     result = runner.invoke(
         app, ["transcribe", str(media), "--lang", "ar-EG", "--format", "srt", "--format", "vtt"]
@@ -67,7 +67,7 @@ def test_transcribe_happy_path_multiple_formats(media: Path, key: None) -> None:
 @respx.mock
 def test_no_rtl_fix_and_json_is_clean(media: Path, key: None) -> None:
     respx.post(stt.STT_URL).mock(
-        return_value=httpx.Response(200, json=load_fixture("egyptian_arabic.json"))
+        return_value=httpx.Response(200, json=load_fixture("synthetic_egyptian_arabic.json"))
     )
     out = media.parent / "custom.srt"
     args = ["transcribe", str(media), "--no-rtl-fix", "--out", str(out)]
@@ -79,7 +79,7 @@ def test_no_rtl_fix_and_json_is_clean(media: Path, key: None) -> None:
 @respx.mock
 def test_diarize_labels_speakers(media: Path, key: None) -> None:
     respx.post(stt.STT_URL).mock(
-        return_value=httpx.Response(200, json=load_fixture("diarized_english.json"))
+        return_value=httpx.Response(200, json=load_fixture("synthetic_diarized_english.json"))
     )
     result = runner.invoke(app, ["transcribe", str(media), "--lang", "en", "--diarize"])
     assert result.exit_code == 0, result.output
@@ -94,7 +94,7 @@ def test_url_input_names_output_from_url(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     respx.post(stt.STT_URL).mock(
-        return_value=httpx.Response(200, json=load_fixture("diarized_english.json"))
+        return_value=httpx.Response(200, json=load_fixture("synthetic_diarized_english.json"))
     )
     result = runner.invoke(app, ["transcribe", "--url", "https://example.com/path/talk.mp3"])
     assert result.exit_code == 0, result.output
@@ -186,7 +186,7 @@ def test_translate_errors(tmp_path: Path) -> None:
 @respx.mock
 def test_run_writes_both_files(media: Path, key: None, fake_translation: None) -> None:
     respx.post(stt.STT_URL).mock(
-        return_value=httpx.Response(200, json=load_fixture("egyptian_arabic.json"))
+        return_value=httpx.Response(200, json=load_fixture("synthetic_egyptian_arabic.json"))
     )
     result = runner.invoke(app, ["run", str(media), "--lang", "ar-EG", "--translate", "en"])
     assert result.exit_code == 0, result.output
