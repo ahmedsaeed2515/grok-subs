@@ -125,8 +125,10 @@ This repo is also a Grok Build plugin marketplace:
 
 ```bash
 grok plugin marketplace add ahmedsaeed2515/grok-subs
-grok plugin install grok-subs
+grok plugin install grok-subs@grok-subs --trust
 ```
+
+(`@grok-subs` pins the marketplace, which avoids ambiguity when other marketplaces are configured.)
 
 The plugin ships one skill (`subtitles`) and a `/subtitle` command that teach Grok Build to
 check the CLI is installed, ask for the language, show a `--dry-run` cost estimate first and
