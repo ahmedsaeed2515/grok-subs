@@ -125,8 +125,8 @@ def rewrap(text: str, max_chars: int, max_lines: int) -> str:
 
 def default_backend(model: str) -> Backend:
     """Backend using the official ``xai-sdk`` with structured outputs."""
-    from xai_sdk import Client
-    from xai_sdk.chat import system, user
+    from xai_sdk import Client  # pyright: ignore[reportMissingTypeStubs]
+    from xai_sdk.chat import system, user  # pyright: ignore[reportMissingTypeStubs]
 
     client = Client()
 
