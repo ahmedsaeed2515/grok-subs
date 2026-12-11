@@ -1,0 +1,22 @@
+name: Bug report
+description: Something is broken or produces bad subtitles
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran. Never paste your API key.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: grok-subs version and OS
+      placeholder: "0.1.0, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
