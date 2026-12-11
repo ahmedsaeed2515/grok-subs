@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+.coverage
+coverage.xml
+htmlcov/
+
+# local media (never commit audio/video)
+*.mp3
+*.mp4
+*.wav
+*.m4a
+*.mkv
+*.webm
+*.mov
+*.flac
+*.ogg
