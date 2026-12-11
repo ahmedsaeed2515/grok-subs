@@ -6,10 +6,12 @@
 
 ## التثبيت
 
+الإصدار الحالي تجريبي (`0.1.0a1`) لذلك يجب السماح بالإصدارات التجريبية:
+
 ```bash
-uv tool install grok-subs
+uv tool install --prerelease allow grok-subs
 # أو
-pipx install grok-subs
+pipx install --pip-args=--pre grok-subs
 ```
 
 ضع مفتاحك في متغير البيئة `XAI_API_KEY` (يُقرأ منه فقط ولا يُطبع ولا يُحفظ):
@@ -30,6 +32,9 @@ grok-subs run talk.mp4 --lang ar-EG --translate en  # ينتج talk.ar.srt و ta
 
 ## ملاحظات
 
+- مع `--diarize` تبدأ الترجمات بـ `[S1]` و `[S2]` ... حيث `[S1]` هو المتحدث رقم 0 في واجهة البرمجة.
+- يُرسل `--lang` كما كتبته، ويُفعّل التنسيق النصي (`format`) فقط للغات المدعومة: ar, de, en, es, fr, ja, pt, ru, sv, vi, zh.
+- ملفات MKV مقبولة فقط إذا كان ترميز الصوت MP3 أو AAC أو FLAC.
 - يمكن رفع ملفات الفيديو مباشرة (MP4 و MKV و MOV وغيرها) بدون ffmpeg، والحد الأقصى 500 ميجابايت.
 - يُضاف رمز الاتجاه (U+200F) لأسطر العربية لضبط علامات الترقيم في المشغلات، وللتعطيل استخدم `--no-rtl-fix`.
 - التفاصيل الكاملة في [README.md](README.md).

@@ -45,12 +45,21 @@ _LANG_TAG = re.compile(r"\.[a-z]{2,3}(-[a-z0-9]{2,4})?$", re.IGNORECASE)
 
 InputArg = Annotated[Path | None, typer.Argument(help="Local video/audio file.")]
 UrlOpt = Annotated[str | None, typer.Option("--url", help="Let the server download this URL.")]
-LangOpt = Annotated[str | None, typer.Option("--lang", help="Language, e.g. ar-EG, ar, en.")]
+LangOpt = Annotated[
+    str | None,
+    typer.Option(
+        "--lang",
+        help="Language, e.g. ar-EG, ar, en. Sent as given; text formatting is enabled "
+        "only for ar, de, en, es, fr, ja, pt, ru, sv, vi, zh.",
+    ),
+]
 FormatOpt = Annotated[
     list[str] | None, typer.Option("--format", help="srt, vtt, json or txt (repeatable).")
 ]
 OutOpt = Annotated[Path | None, typer.Option("--out", help="Output path (stem is reused).")]
-DiarizeOpt = Annotated[bool, typer.Option("--diarize", help="Label speakers, break on change.")]
+DiarizeOpt = Annotated[
+    bool, typer.Option("--diarize", help="Label speakers ([S1] = speaker 0); break on change.")
+]
 KeytermOpt = Annotated[
     list[str] | None, typer.Option("--keyterm", help="Names/brands to bias recognition.")
 ]

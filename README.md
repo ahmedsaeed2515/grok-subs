@@ -25,10 +25,12 @@
 
 ## Install
 
+`grok-subs` is currently an alpha pre-release (`0.1.0a1`), so pre-releases must be allowed:
+
 ```bash
-uv tool install grok-subs
+uv tool install --prerelease allow grok-subs
 # or
-pipx install grok-subs
+pipx install --pip-args=--pre grok-subs
 ```
 
 Set your key once (it is only ever read from this variable):
@@ -47,6 +49,18 @@ grok-subs run talk.mp4 --lang ar-EG --translate en  # -> talk.ar.srt + talk.en.s
 
 Add `--dry-run` to any command to see what would be sent and the estimated cost, without
 any network call.
+
+## Input, language and speakers
+
+- **Input formats.** Container formats are auto-detected by the API: MP4, MKV, MOV, WebM, M4A,
+  MP3, WAV, OGG, Opus, FLAC, AAC and AVI. MKV files are accepted only when their audio codec is
+  MP3, AAC or FLAC. Maximum size is 500 MB; use `--url` for larger hosted files.
+- **`--lang` is sent as you give it.** For example `ar-EG` selects Egyptian Arabic. `grok-subs`
+  turns on the API's text formatting (`format=true`, inverse text normalisation) only when the
+  base language is one the API supports for it: `ar`, `de`, `en`, `es`, `fr`, `ja`, `pt`, `ru`,
+  `sv`, `vi`, `zh`. For other languages `format` is left off.
+- **Speaker labels.** With `--diarize`, cues start with `[S1]`, `[S2]`, ... where `[S1]` is
+  speaker 0 as numbered by the API, and a new cue starts whenever the speaker changes.
 
 ## CLI reference
 
@@ -80,8 +94,8 @@ limited to `srt`/`vtt`).
 
 ## Sample output
 
-Egyptian Arabic transcription (`--lang ar-EG`), from the synthetic fixture in
-[`tests/fixtures`](tests/fixtures):
+The files in [`examples/sample-output`](examples/sample-output) were generated offline from a
+synthetic fixture; see the README there for exactly how. An Arabic transcription excerpt:
 
 ```srt
 1
@@ -102,19 +116,8 @@ Egyptian Arabic transcription (`--lang ar-EG`), from the synthetic fixture in
 وبعدين نرجع البيت نتغدى سوا
 ```
 
-The translation keeps every timestamp (illustrative output):
-
-```srt
-1
-00:00:00,400 --> 00:00:02,300
-Hey Ahmed, how are you today?
-
-2
-00:00:02,360 --> 00:00:03,580
-I'm good, thank God.
-```
-
-Real RLM marks (U+200F) are present at the start of Arabic lines but are invisible here.
+Translation keeps every timestamp; only the text changes. Arabic lines start with an invisible
+U+200F mark (see `--no-rtl-fix`).
 
 ## Grok Build plugin
 
@@ -152,4 +155,12 @@ never print your key. It has no hooks and no MCP servers. It needs the `grok-sub
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
+The offline test suite has 69 tests and 99% line coverage. It mocks the HTTP API with `respx`
+and uses synthetic fixtures shaped after the API documentation. Run it with:
+
+```bash
+uv sync
+uv run pytest --cov
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checks. MIT licensed.
