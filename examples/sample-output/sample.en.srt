@@ -1,0 +1,16 @@
+1
+00:00:00,400 --> 00:00:02,300
+Hey Ahmed, how are you today?
+
+2
+00:00:02,360 --> 00:00:03,580
+I'm good, thank God.
+
+3
+00:00:03,640 --> 00:00:04,640
+Come on, let's go
+
+4
+00:00:05,340 --> 00:00:08,200
+to the market and buy a few things,
+then head home and have lunch together
