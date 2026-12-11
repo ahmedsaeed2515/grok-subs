@@ -30,6 +30,22 @@ jobs:
       - run: uv run pyright
       - run: uv run pytest --cov
 
+  install-smoke:
+    name: install from wheel (pre-releases allowed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build --wheel
+      - name: Install like a user who allows pre-releases, then run the CLI
+        run: |
+          uv tool install --prerelease allow dist/*.whl
+          grok-subs --version
+          echo placeholder > clip.mp4
+          grok-subs transcribe clip.mp4 --lang ar-EG --dry-run
+
   secrets:
     name: secret scan
     runs-on: ubuntu-latest

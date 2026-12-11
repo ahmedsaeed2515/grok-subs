@@ -1,6 +1,6 @@
 {
   "name": "grok-subs",
-  "version": "0.1.0a1",
+  "version": "0.1.0a2",
   "description": "Generate and translate SRT/VTT subtitles with the grok-subs CLI, including Egyptian Arabic",
   "author": { "name": "Ahmed Saeed" },
   "license": "MIT",

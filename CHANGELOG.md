@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a2] - 2026-12-11
+
+### Fixed
+
+- Pin `httpx<1`. Installing with `--prerelease allow` or `--pre` resolved httpx 1.0 development
+  builds, which have a different API, and the CLI failed on import. `0.1.0a1` is affected.
+
+### Added
+
+- CI smoke test that installs the built wheel with pre-releases allowed and runs the CLI.
+
 ## [0.1.0a1] - 2026-12-11
 
 ### Added
