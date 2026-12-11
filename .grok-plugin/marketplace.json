@@ -7,7 +7,7 @@
       "name": "grok-subs",
       "description": "Generate and translate SRT/VTT subtitles with the grok-subs CLI, including Egyptian Arabic",
       "category": "media",
-      "version": "0.1.0",
+      "version": "0.1.0a1",
       "keywords": ["subtitles", "srt", "vtt", "transcription", "arabic", "translation"],
       "source": { "type": "local", "path": "./plugin" }
     }
